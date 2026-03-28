@@ -89,15 +89,15 @@
         <StackPanel Margin="0,6,0,0">
             <Border Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="#16324F" Text="Варианты триггеров в WPF" />
-                    <TextBlock Margin="0,8,0,0" Foreground="#4B5D73" Text="На этой вкладке показаны PropertyTrigger, DataTrigger, MultiDataTrigger и EventTrigger. Состояния управляются командами из CommunityToolkit.MVVM." />
+                    <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="#16324F" Text="{Binding Source={StaticResource Loc}, Path=[TriggersTitle]}" />
+                    <TextBlock Margin="0,8,0,0" Foreground="#4B5D73" Text="{Binding Source={StaticResource Loc}, Path=[TriggersDescription]}" />
                 </StackPanel>
             </Border>
 
             <WrapPanel Margin="0,0,0,14">
-                <Button Width="190" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleHighlightCommand}" Content="Переключить DataTrigger" />
-                <Button Width="180" Margin="12,8,0,0" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleBusyCommand}" Content="Переключить Busy" />
-                <Button Width="190" Margin="12,8,0,0" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleErrorsCommand}" Content="Переключить Errors" />
+                <Button Width="190" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleHighlightCommand}" Content="{Binding Source={StaticResource Loc}, Path=[ToggleDataTriggerButton]}" />
+                <Button Width="180" Margin="12,8,0,0" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleBusyCommand}" Content="{Binding Source={StaticResource Loc}, Path=[ToggleBusyButton]}" />
+                <Button Width="190" Margin="12,8,0,0" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleErrorsCommand}" Content="{Binding Source={StaticResource Loc}, Path=[ToggleErrorsButton]}" />
             </WrapPanel>
 
             <Grid>
@@ -112,33 +112,42 @@
 
                 <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HoverCardStyle}">
                     <StackPanel>
-                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="PropertyTrigger" />
-                        <TextBlock Margin="0,8,0,0" Text="Наведи курсор на карточку: сработает Trigger по свойству IsMouseOver и изменит фон с рамкой." />
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[PropertyTriggerTitle]}" />
+                        <TextBlock Margin="0,8,0,0" Text="{Binding Source={StaticResource Loc}, Path=[PropertyTriggerDescription]}" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource StatusBadgeStyle}">
                     <StackPanel>
-                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="DataTrigger" />
-                        <TextBlock Margin="0,8,0,0" Text="{Binding IsHighlighted, StringFormat='{}Свойство IsHighlighted = {0}'}" />
-                        <TextBlock Margin="0,8,0,0" Text="Когда ViewModel переводит значение в True, карточка получает предупреждающее оформление." />
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[DataTriggerTitle]}" />
+                        <TextBlock Margin="0,8,0,0">
+                            <Run Text="{Binding Source={StaticResource Loc}, Path=[IsHighlightedPrefix]}" />
+                            <Run Text="{Binding IsHighlighted, StringFormat={}{0}}" />
+                        </TextBlock>
+                        <TextBlock Margin="0,8,0,0" Text="{Binding Source={StaticResource Loc}, Path=[DataTriggerDescription]}" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource SummaryCardStyle}">
                     <StackPanel>
-                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="MultiDataTrigger" />
-                        <TextBlock Margin="0,8,0,0" Text="{Binding IsBusy, StringFormat='{}IsBusy = {0}'}" />
-                        <TextBlock Text="{Binding HasErrors, StringFormat='{}HasErrors = {0}'}" />
-                        <TextBlock Margin="0,8,0,0" Text="Если активно только Busy, карточка становится синей. Если одновременно Busy и Errors, включается аварийное состояние." />
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[MultiDataTriggerTitle]}" />
+                        <TextBlock Margin="0,8,0,0">
+                            <Run Text="{Binding Source={StaticResource Loc}, Path=[IsBusyPrefix]}" />
+                            <Run Text="{Binding IsBusy, StringFormat={}{0}}" />
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="{Binding Source={StaticResource Loc}, Path=[HasErrorsPrefix]}" />
+                            <Run Text="{Binding HasErrors, StringFormat={}{0}}" />
+                        </TextBlock>
+                        <TextBlock Margin="0,8,0,0" Text="{Binding Source={StaticResource Loc}, Path=[MultiDataDescription]}" />
                     </StackPanel>
                 </Border>
 
                 <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource SectionCardStyle}">
                     <StackPanel>
-                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="EventTrigger" />
-                        <TextBlock Margin="0,8,0,10" Text="Кнопки сверху анимируются при наведении через EventTrigger и Storyboard." />
-                        <TextBlock Text="Логин пользователя" />
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[EventTriggerTitle]}" />
+                        <TextBlock Margin="0,8,0,10" Text="{Binding Source={StaticResource Loc}, Path=[EventTriggerDescription]}" />
+                        <TextBlock Text="{Binding Source={StaticResource Loc}, Path=[UserLoginLabel]}" />
                         <TextBox Margin="0,6,0,0" Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
                 </Border>

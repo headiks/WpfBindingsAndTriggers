@@ -1,7 +1,16 @@
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using WpfBindingsAndTriggers.Localization;
+
 namespace WpfBindingsAndTriggers.ViewModels
 {
-    public class MainViewModel
+    public class MainViewModel : ObservableObject
     {
+        private LanguageOption selectedLanguage;
+
         public MainViewModel()
         {
             DefaultBinding = new DefaultBindingDemoViewModel();
@@ -9,6 +18,15 @@ namespace WpfBindingsAndTriggers.ViewModels
             OneTimeBinding = new OneTimeBindingDemoViewModel();
             OneWayBinding = new OneWayBindingDemoViewModel();
             Triggers = new TriggersDemoViewModel();
+
+            Languages = new ObservableCollection<LanguageOption>
+            {
+                new LanguageOption("ru", "Русский"),
+                new LanguageOption("en", "English")
+            };
+
+            selectedLanguage = Languages.First();
+            ShowLocalizedMessageCommand = new RelayCommand(ShowLocalizedMessage);
         }
 
         public DefaultBindingDemoViewModel DefaultBinding { get; }
@@ -20,5 +38,30 @@ namespace WpfBindingsAndTriggers.ViewModels
         public OneWayBindingDemoViewModel OneWayBinding { get; }
 
         public TriggersDemoViewModel Triggers { get; }
+
+        public ObservableCollection<LanguageOption> Languages { get; }
+
+        public LanguageOption SelectedLanguage
+        {
+            get => selectedLanguage;
+            set
+            {
+                if (SetProperty(ref selectedLanguage, value) && value != null)
+                {
+                    LocalizationManager.Instance.ChangeCulture(value.CultureCode);
+                }
+            }
+        }
+
+        public IRelayCommand ShowLocalizedMessageCommand { get; }
+
+        private void ShowLocalizedMessage()
+        {
+            MessageBox.Show(
+                LocalizationManager.Instance["RuntimeMessageBody"],
+                LocalizationManager.Instance["RuntimeMessageTitle"],
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
+        }
     }
 }

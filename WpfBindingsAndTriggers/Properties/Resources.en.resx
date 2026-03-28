@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>WPF Application Localization</value></data>
+  <data name="MainTitle" xml:space="preserve"><value>Laboratory Work No. 2</value></data>
+  <data name="MainSubtitle" xml:space="preserve"><value>WPF interface localization through RESX with dynamic language switching.</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Interface language</value></data>
+  <data name="ShowMessageButton" xml:space="preserve"><value>Show localized message</value></data>
+  <data name="RuntimeMessageTitle" xml:space="preserve"><value>Message</value></data>
+  <data name="RuntimeMessageBody" xml:space="preserve"><value>The application language was switched successfully without restart.</value></data>
+  <data name="TabDefaultBinding" xml:space="preserve"><value>Default Binding</value></data>
+  <data name="TabTwoWayBinding" xml:space="preserve"><value>Two-Way Binding</value></data>
+  <data name="TabOneTimeBinding" xml:space="preserve"><value>One-Time Binding</value></data>
+  <data name="TabOneWayBinding" xml:space="preserve"><value>One-Way Binding</value></data>
+  <data name="TabTriggers" xml:space="preserve"><value>Triggers</value></data>
+  <data name="DefaultDirectTitle" xml:space="preserve"><value>Direct binding to interface elements</value></data>
+  <data name="DefaultDirectDescription" xml:space="preserve"><value>The data source is stored directly in window controls, and the other components read it through ElementName without an explicit binding mode.</value></data>
+  <data name="DefaultVmTitle" xml:space="preserve"><value>Binding through ViewModel</value></data>
+  <data name="DefaultVmDescription" xml:space="preserve"><value>The same data is stored in the ViewModel. Standard binding modes are used, and the interface only displays the model state.</value></data>
+  <data name="UserNameLabel" xml:space="preserve"><value>User name</value></data>
+  <data name="TaskProgressLabel" xml:space="preserve"><value>Task progress</value></data>
+  <data name="DefaultResultGroup" xml:space="preserve"><value>Default binding result</value></data>
+  <data name="InsertSampleButton" xml:space="preserve"><value>Insert sample</value></data>
+  <data name="ProgressPrefix" xml:space="preserve"><value>Progress: </value></data>
+  <data name="SampleUserName" xml:space="preserve"><value>Anna</value></data>
+  <data name="TwoWayDirectTitle" xml:space="preserve"><value>Two-way binding between elements</value></data>
+  <data name="TwoWayDirectDescription" xml:space="preserve"><value>Both text boxes are synchronized through TwoWay: changing either of them immediately updates the other one.</value></data>
+  <data name="EditorOneLabel" xml:space="preserve"><value>Editor 1</value></data>
+  <data name="EditorTwoLabel" xml:space="preserve"><value>Editor 2</value></data>
+  <data name="ResultGroup" xml:space="preserve"><value>Result</value></data>
+  <data name="LinkedTextSample" xml:space="preserve"><value>Linked text</value></data>
+  <data name="TwoWayVmTitle" xml:space="preserve"><value>Two-way binding through ViewModel</value></data>
+  <data name="TwoWayVmDescription" xml:space="preserve"><value>Several controls edit the same ViewModel property. Changes are instantly propagated to all bound controls.</value></data>
+  <data name="NoteTextLabel" xml:space="preserve"><value>Note text</value></data>
+  <data name="MirrorEditorLabel" xml:space="preserve"><value>Mirror editor</value></data>
+  <data name="AccentSizeLabel" xml:space="preserve"><value>Accent text size</value></data>
+  <data name="ApplyPresetButton" xml:space="preserve"><value>Apply sample preset</value></data>
+  <data name="OneTimeDirectTitle" xml:space="preserve"><value>OneTime for interface elements</value></data>
+  <data name="OneTimeDirectDescription" xml:space="preserve"><value>The target element receives the value only once on load. After that, source changes are no longer reflected in the interface.</value></data>
+  <data name="SourceLabel" xml:space="preserve"><value>Source</value></data>
+  <data name="OneTimeResultGroup" xml:space="preserve"><value>OneTime result</value></data>
+  <data name="OneTimeHint" xml:space="preserve"><value>After the application starts, change the text in the upper field: the lower block will no longer update.</value></data>
+  <data name="FirstSnapshot" xml:space="preserve"><value>First snapshot</value></data>
+  <data name="OneTimeVmTitle" xml:space="preserve"><value>OneTime through ViewModel</value></data>
+  <data name="OneTimeVmDescription" xml:space="preserve"><value>The command changes ViewModel properties, but controls with OneTime do not re-read the source. Both the snapshot and the live state are shown below.</value></data>
+  <data name="SnapshotGroup" xml:space="preserve"><value>OneTime snapshot</value></data>
+  <data name="CurrentStateGroup" xml:space="preserve"><value>Current ViewModel state</value></data>
+  <data name="CreatedPrefix" xml:space="preserve"><value>Created: </value></data>
+  <data name="UpdatedPrefix" xml:space="preserve"><value>Last update: </value></data>
+  <data name="RefreshSourceButton" xml:space="preserve"><value>Refresh data source</value></data>
+  <data name="OneWayDirectTitle" xml:space="preserve"><value>One-way binding between elements</value></data>
+  <data name="OneWayDirectDescription" xml:space="preserve"><value>The slider is the source, while the other elements only read its state. This is a typical one-way binding scenario.</value></data>
+  <data name="ProgressSourceLabel" xml:space="preserve"><value>Progress source</value></data>
+  <data name="ReceiversGroup" xml:space="preserve"><value>Data receivers</value></data>
+  <data name="OneWayVmTitle" xml:space="preserve"><value>One-way binding through ViewModel</value></data>
+  <data name="OneWayVmDescription" xml:space="preserve"><value>The ViewModel is the only source. The interface only displays changes, and the data is updated through commands and application logic.</value></data>
+  <data name="AdvanceProgressButton" xml:space="preserve"><value>Advance progress</value></data>
+  <data name="TriggersTitle" xml:space="preserve"><value>WPF Trigger Variants</value></data>
+  <data name="TriggersDescription" xml:space="preserve"><value>This tab shows PropertyTrigger, DataTrigger, MultiDataTrigger, and EventTrigger. Switch states and watch how the element styling changes.</value></data>
+  <data name="ToggleDataTriggerButton" xml:space="preserve"><value>Toggle DataTrigger</value></data>
+  <data name="ToggleBusyButton" xml:space="preserve"><value>Toggle Busy</value></data>
+  <data name="ToggleErrorsButton" xml:space="preserve"><value>Toggle Errors</value></data>
+  <data name="PropertyTriggerTitle" xml:space="preserve"><value>PropertyTrigger</value></data>
+  <data name="PropertyTriggerDescription" xml:space="preserve"><value>Hover over the card: the IsMouseOver trigger will fire and change the background and border.</value></data>
+  <data name="DataTriggerTitle" xml:space="preserve"><value>DataTrigger</value></data>
+  <data name="DataTriggerDescription" xml:space="preserve"><value>When the ViewModel switches the value to True, the card receives warning styling.</value></data>
+  <data name="IsHighlightedPrefix" xml:space="preserve"><value>IsHighlighted: </value></data>
+  <data name="MultiDataTriggerTitle" xml:space="preserve"><value>MultiDataTrigger</value></data>
+  <data name="IsBusyPrefix" xml:space="preserve"><value>IsBusy: </value></data>
+  <data name="HasErrorsPrefix" xml:space="preserve"><value>HasErrors: </value></data>
+  <data name="MultiDataDescription" xml:space="preserve"><value>If only Busy is active, the card becomes blue. If Busy and Errors are active together, the emergency state is applied.</value></data>
+  <data name="EventTriggerTitle" xml:space="preserve"><value>EventTrigger</value></data>
+  <data name="EventTriggerDescription" xml:space="preserve"><value>The buttons above are animated on hover through EventTrigger and Storyboard.</value></data>
+  <data name="UserLoginLabel" xml:space="preserve"><value>User login</value></data>
+</root>

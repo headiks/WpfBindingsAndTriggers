@@ -114,4 +114,75 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Локализация WPF-приложения</value></data>
+  <data name="MainTitle" xml:space="preserve"><value>Лабораторная работа №2</value></data>
+  <data name="MainSubtitle" xml:space="preserve"><value>Локализация интерфейса WPF-приложения через RESX с динамическим переключением языка.</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>Язык интерфейса</value></data>
+  <data name="ShowMessageButton" xml:space="preserve"><value>Показать локализованное сообщение</value></data>
+  <data name="RuntimeMessageTitle" xml:space="preserve"><value>Сообщение</value></data>
+  <data name="RuntimeMessageBody" xml:space="preserve"><value>Язык приложения был успешно переключен без перезапуска.</value></data>
+  <data name="TabDefaultBinding" xml:space="preserve"><value>Привязка по умолчанию</value></data>
+  <data name="TabTwoWayBinding" xml:space="preserve"><value>Двусторонняя привязка</value></data>
+  <data name="TabOneTimeBinding" xml:space="preserve"><value>Одноразовая привязка</value></data>
+  <data name="TabOneWayBinding" xml:space="preserve"><value>Односторонняя привязка</value></data>
+  <data name="TabTriggers" xml:space="preserve"><value>Триггеры</value></data>
+  <data name="DefaultDirectTitle" xml:space="preserve"><value>Прямая привязка к элементам интерфейса</value></data>
+  <data name="DefaultDirectDescription" xml:space="preserve"><value>Источник данных задается прямо в элементах окна, а остальные компоненты считывают его через ElementName без явного указания режима привязки.</value></data>
+  <data name="DefaultVmTitle" xml:space="preserve"><value>Привязка через ViewModel</value></data>
+  <data name="DefaultVmDescription" xml:space="preserve"><value>Те же данные хранятся во ViewModel. Для элементов используются стандартные режимы binding, а интерфейс только отображает состояние модели.</value></data>
+  <data name="UserNameLabel" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="TaskProgressLabel" xml:space="preserve"><value>Готовность задачи</value></data>
+  <data name="DefaultResultGroup" xml:space="preserve"><value>Результат привязки по умолчанию</value></data>
+  <data name="InsertSampleButton" xml:space="preserve"><value>Подставить пример</value></data>
+  <data name="ProgressPrefix" xml:space="preserve"><value>Прогресс: </value></data>
+  <data name="SampleUserName" xml:space="preserve"><value>Анна</value></data>
+  <data name="TwoWayDirectTitle" xml:space="preserve"><value>Двусторонняя привязка между элементами</value></data>
+  <data name="TwoWayDirectDescription" xml:space="preserve"><value>Оба текстовых поля синхронизируются через TwoWay: изменения в любом из них сразу обновляют второй элемент.</value></data>
+  <data name="EditorOneLabel" xml:space="preserve"><value>Редактор 1</value></data>
+  <data name="EditorTwoLabel" xml:space="preserve"><value>Редактор 2</value></data>
+  <data name="ResultGroup" xml:space="preserve"><value>Результат</value></data>
+  <data name="LinkedTextSample" xml:space="preserve"><value>Связанный текст</value></data>
+  <data name="TwoWayVmTitle" xml:space="preserve"><value>Двусторонняя привязка через ViewModel</value></data>
+  <data name="TwoWayVmDescription" xml:space="preserve"><value>Несколько элементов редактируют одно и то же свойство ViewModel. Изменения мгновенно распространяются на все связанные контролы.</value></data>
+  <data name="NoteTextLabel" xml:space="preserve"><value>Текст заметки</value></data>
+  <data name="MirrorEditorLabel" xml:space="preserve"><value>Зеркальный редактор</value></data>
+  <data name="AccentSizeLabel" xml:space="preserve"><value>Размер акцентного текста</value></data>
+  <data name="ApplyPresetButton" xml:space="preserve"><value>Применить готовый пример</value></data>
+  <data name="OneTimeDirectTitle" xml:space="preserve"><value>OneTime для элементов интерфейса</value></data>
+  <data name="OneTimeDirectDescription" xml:space="preserve"><value>Целевой элемент получает значение только один раз при загрузке. После этого изменения источника уже не отражаются в интерфейсе.</value></data>
+  <data name="SourceLabel" xml:space="preserve"><value>Источник</value></data>
+  <data name="OneTimeResultGroup" xml:space="preserve"><value>OneTime-результат</value></data>
+  <data name="OneTimeHint" xml:space="preserve"><value>После запуска приложения измени текст в верхнем поле: нижний блок уже не обновится.</value></data>
+  <data name="FirstSnapshot" xml:space="preserve"><value>Первый снимок</value></data>
+  <data name="OneTimeVmTitle" xml:space="preserve"><value>OneTime через ViewModel</value></data>
+  <data name="OneTimeVmDescription" xml:space="preserve"><value>Кнопка меняет свойства во ViewModel, но элементы с режимом OneTime не перечитывают источник. Ниже показаны и снимок, и живое состояние.</value></data>
+  <data name="SnapshotGroup" xml:space="preserve"><value>OneTime-снимок</value></data>
+  <data name="CurrentStateGroup" xml:space="preserve"><value>Текущее состояние ViewModel</value></data>
+  <data name="CreatedPrefix" xml:space="preserve"><value>Создан: </value></data>
+  <data name="UpdatedPrefix" xml:space="preserve"><value>Последнее обновление: </value></data>
+  <data name="RefreshSourceButton" xml:space="preserve"><value>Обновить источник данных</value></data>
+  <data name="OneWayDirectTitle" xml:space="preserve"><value>OneWay между элементами интерфейса</value></data>
+  <data name="OneWayDirectDescription" xml:space="preserve"><value>Слайдер является источником, а остальные элементы только читают его состояние. Это типичный сценарий односторонней привязки.</value></data>
+  <data name="ProgressSourceLabel" xml:space="preserve"><value>Источник прогресса</value></data>
+  <data name="ReceiversGroup" xml:space="preserve"><value>Приемники данных</value></data>
+  <data name="OneWayVmTitle" xml:space="preserve"><value>OneWay через ViewModel</value></data>
+  <data name="OneWayVmDescription" xml:space="preserve"><value>ViewModel выступает единственным источником. Интерфейс только отображает изменения, а обновление данных происходит из команд и логики приложения.</value></data>
+  <data name="AdvanceProgressButton" xml:space="preserve"><value>Продвинуть выполнение</value></data>
+  <data name="TriggersTitle" xml:space="preserve"><value>Варианты триггеров в WPF</value></data>
+  <data name="TriggersDescription" xml:space="preserve"><value>На этой вкладке показаны PropertyTrigger, DataTrigger, MultiDataTrigger и EventTrigger. Переключай состояния и наблюдай, как меняется оформление элементов.</value></data>
+  <data name="ToggleDataTriggerButton" xml:space="preserve"><value>Переключить DataTrigger</value></data>
+  <data name="ToggleBusyButton" xml:space="preserve"><value>Переключить Busy</value></data>
+  <data name="ToggleErrorsButton" xml:space="preserve"><value>Переключить Errors</value></data>
+  <data name="PropertyTriggerTitle" xml:space="preserve"><value>PropertyTrigger</value></data>
+  <data name="PropertyTriggerDescription" xml:space="preserve"><value>Наведи курсор на карточку: сработает Trigger по свойству IsMouseOver и изменит фон с рамкой.</value></data>
+  <data name="DataTriggerTitle" xml:space="preserve"><value>DataTrigger</value></data>
+  <data name="DataTriggerDescription" xml:space="preserve"><value>Когда ViewModel переводит значение в True, карточка получает предупреждающее оформление.</value></data>
+  <data name="IsHighlightedPrefix" xml:space="preserve"><value>Свойство IsHighlighted: </value></data>
+  <data name="MultiDataTriggerTitle" xml:space="preserve"><value>MultiDataTrigger</value></data>
+  <data name="IsBusyPrefix" xml:space="preserve"><value>IsBusy: </value></data>
+  <data name="HasErrorsPrefix" xml:space="preserve"><value>HasErrors: </value></data>
+  <data name="MultiDataDescription" xml:space="preserve"><value>Если активно только Busy, карточка становится синей. Если одновременно Busy и Errors, включается аварийное состояние.</value></data>
+  <data name="EventTriggerTitle" xml:space="preserve"><value>EventTrigger</value></data>
+  <data name="EventTriggerDescription" xml:space="preserve"><value>Кнопки сверху анимируются при наведении через EventTrigger и Storyboard.</value></data>
+  <data name="UserLoginLabel" xml:space="preserve"><value>Логин пользователя</value></data>
 </root>
