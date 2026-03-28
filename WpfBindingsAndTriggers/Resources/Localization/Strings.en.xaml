@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <sys:String x:Key="WindowTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">WPF Application Localization</sys:String>
+    <sys:String x:Key="MainTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Laboratory Work No. 2</sys:String>
+    <sys:String x:Key="MainSubtitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">WPF interface localization through XAML ResourceDictionary with dynamic language switching.</sys:String>
+    <sys:String x:Key="LanguageLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Interface language</sys:String>
+    <sys:String x:Key="ShowMessageButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Show localized message</sys:String>
+    <sys:String x:Key="RuntimeMessageTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Message</sys:String>
+    <sys:String x:Key="RuntimeMessageBody" xmlns:sys="clr-namespace:System;assembly=mscorlib">The application language was switched successfully without restart.</sys:String>
+    <sys:String x:Key="TabDefaultBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">Default Binding</sys:String>
+    <sys:String x:Key="TabTwoWayBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">Two-Way Binding</sys:String>
+    <sys:String x:Key="TabOneTimeBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">One-Time Binding</sys:String>
+    <sys:String x:Key="TabOneWayBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">One-Way Binding</sys:String>
+    <sys:String x:Key="TabTriggers" xmlns:sys="clr-namespace:System;assembly=mscorlib">Triggers</sys:String>
+    <sys:String x:Key="DefaultDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Direct binding to interface elements</sys:String>
+    <sys:String x:Key="DefaultDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The data source is stored directly in window controls, and the other components read it through ElementName without an explicit binding mode.</sys:String>
+    <sys:String x:Key="DefaultVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Binding through ViewModel</sys:String>
+    <sys:String x:Key="DefaultVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The same data is stored in the ViewModel. Standard binding modes are used, and the interface only displays the model state.</sys:String>
+    <sys:String x:Key="UserNameLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">User name</sys:String>
+    <sys:String x:Key="TaskProgressLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Task progress</sys:String>
+    <sys:String x:Key="DefaultResultGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Default binding result</sys:String>
+    <sys:String x:Key="InsertSampleButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Insert sample</sys:String>
+    <sys:String x:Key="ProgressPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Progress: </sys:String>
+    <sys:String x:Key="SampleUserName" xmlns:sys="clr-namespace:System;assembly=mscorlib">Anna</sys:String>
+    <sys:String x:Key="TwoWayDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Two-way binding between elements</sys:String>
+    <sys:String x:Key="TwoWayDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Both text boxes are synchronized through TwoWay: changing either of them immediately updates the other one.</sys:String>
+    <sys:String x:Key="EditorOneLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Editor 1</sys:String>
+    <sys:String x:Key="EditorTwoLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Editor 2</sys:String>
+    <sys:String x:Key="ResultGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Result</sys:String>
+    <sys:String x:Key="LinkedTextSample" xmlns:sys="clr-namespace:System;assembly=mscorlib">Linked text</sys:String>
+    <sys:String x:Key="TwoWayVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Two-way binding through ViewModel</sys:String>
+    <sys:String x:Key="TwoWayVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Several controls edit the same ViewModel property. Changes are instantly propagated to all bound controls.</sys:String>
+    <sys:String x:Key="NoteTextLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Note text</sys:String>
+    <sys:String x:Key="MirrorEditorLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Mirror editor</sys:String>
+    <sys:String x:Key="AccentSizeLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Accent text size</sys:String>
+    <sys:String x:Key="ApplyPresetButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Apply sample preset</sys:String>
+    <sys:String x:Key="OneTimeDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime for interface elements</sys:String>
+    <sys:String x:Key="OneTimeDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The target element receives the value only once on load. After that, source changes are no longer reflected in the interface.</sys:String>
+    <sys:String x:Key="SourceLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Source</sys:String>
+    <sys:String x:Key="OneTimeResultGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime result</sys:String>
+    <sys:String x:Key="OneTimeHint" xmlns:sys="clr-namespace:System;assembly=mscorlib">After the application starts, change the text in the upper field: the lower block will no longer update.</sys:String>
+    <sys:String x:Key="FirstSnapshot" xmlns:sys="clr-namespace:System;assembly=mscorlib">First snapshot</sys:String>
+    <sys:String x:Key="OneTimeVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime through ViewModel</sys:String>
+    <sys:String x:Key="OneTimeVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The command changes ViewModel properties, but controls with OneTime do not re-read the source. Both the snapshot and the live state are shown below.</sys:String>
+    <sys:String x:Key="SnapshotGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime snapshot</sys:String>
+    <sys:String x:Key="CurrentStateGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Current ViewModel state</sys:String>
+    <sys:String x:Key="CreatedPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Created: </sys:String>
+    <sys:String x:Key="UpdatedPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Last update: </sys:String>
+    <sys:String x:Key="RefreshSourceButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Refresh data source</sys:String>
+    <sys:String x:Key="OneWayDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">One-way binding between elements</sys:String>
+    <sys:String x:Key="OneWayDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The slider is the source, while the other elements only read its state. This is a typical one-way binding scenario.</sys:String>
+    <sys:String x:Key="ProgressSourceLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Progress source</sys:String>
+    <sys:String x:Key="ReceiversGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Data receivers</sys:String>
+    <sys:String x:Key="OneWayVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneWay through ViewModel</sys:String>
+    <sys:String x:Key="OneWayVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The ViewModel is the only source. The interface only displays changes, and the data is updated through commands and application logic.</sys:String>
+    <sys:String x:Key="AdvanceProgressButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Advance progress</sys:String>
+    <sys:String x:Key="TriggersTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">WPF Trigger Variants</sys:String>
+    <sys:String x:Key="TriggersDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">This tab shows PropertyTrigger, DataTrigger, MultiDataTrigger, and EventTrigger. Switch states and watch how the element styling changes.</sys:String>
+    <sys:String x:Key="ToggleDataTriggerButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Toggle DataTrigger</sys:String>
+    <sys:String x:Key="ToggleBusyButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Toggle Busy</sys:String>
+    <sys:String x:Key="ToggleErrorsButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Toggle Errors</sys:String>
+    <sys:String x:Key="PropertyTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">PropertyTrigger</sys:String>
+    <sys:String x:Key="PropertyTriggerDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Hover over the card: the IsMouseOver trigger will fire and change the background and border.</sys:String>
+    <sys:String x:Key="DataTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">DataTrigger</sys:String>
+    <sys:String x:Key="DataTriggerDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">When the ViewModel switches the value to True, the card receives warning styling.</sys:String>
+    <sys:String x:Key="IsHighlightedPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">IsHighlighted: </sys:String>
+    <sys:String x:Key="MultiDataTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">MultiDataTrigger</sys:String>
+    <sys:String x:Key="IsBusyPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">IsBusy: </sys:String>
+    <sys:String x:Key="HasErrorsPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">HasErrors: </sys:String>
+    <sys:String x:Key="MultiDataDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">If only Busy is active, the card becomes blue. If Busy and Errors are active together, the emergency state is applied.</sys:String>
+    <sys:String x:Key="EventTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">EventTrigger</sys:String>
+    <sys:String x:Key="EventTriggerDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">The buttons above are animated on hover through EventTrigger and Storyboard.</sys:String>
+    <sys:String x:Key="UserLoginLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">User login</sys:String>
+</ResourceDictionary>

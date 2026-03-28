@@ -1,4 +1,5 @@
 using System.Windows.Controls;
+using WpfBindingsAndTriggers.Localization;
 
 namespace WpfBindingsAndTriggers.Views
 {
@@ -7,6 +8,7 @@ namespace WpfBindingsAndTriggers.Views
         public TwoWayBindingView()
         {
             InitializeComponent();
+            DirectEditorBox.Text = ResourceDictionaryLocalizationManager.Instance.GetString("LinkedTextSample");
         }
     }
 }

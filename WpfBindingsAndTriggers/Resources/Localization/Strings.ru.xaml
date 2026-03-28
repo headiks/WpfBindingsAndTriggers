@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <sys:String x:Key="WindowTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Локализация WPF-приложения</sys:String>
+    <sys:String x:Key="MainTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Лабораторная работа №2</sys:String>
+    <sys:String x:Key="MainSubtitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Локализация интерфейса WPF-приложения через XAML ResourceDictionary с динамическим переключением языка.</sys:String>
+    <sys:String x:Key="LanguageLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Язык интерфейса</sys:String>
+    <sys:String x:Key="ShowMessageButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Показать локализованное сообщение</sys:String>
+    <sys:String x:Key="RuntimeMessageTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Сообщение</sys:String>
+    <sys:String x:Key="RuntimeMessageBody" xmlns:sys="clr-namespace:System;assembly=mscorlib">Язык приложения был успешно переключен без перезапуска.</sys:String>
+    <sys:String x:Key="TabDefaultBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">Привязка по умолчанию</sys:String>
+    <sys:String x:Key="TabTwoWayBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">Двусторонняя привязка</sys:String>
+    <sys:String x:Key="TabOneTimeBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">Одноразовая привязка</sys:String>
+    <sys:String x:Key="TabOneWayBinding" xmlns:sys="clr-namespace:System;assembly=mscorlib">Односторонняя привязка</sys:String>
+    <sys:String x:Key="TabTriggers" xmlns:sys="clr-namespace:System;assembly=mscorlib">Триггеры</sys:String>
+    <sys:String x:Key="DefaultDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Прямая привязка к элементам интерфейса</sys:String>
+    <sys:String x:Key="DefaultDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Источник данных задается прямо в элементах окна, а остальные компоненты считывают его через ElementName без явного указания режима привязки.</sys:String>
+    <sys:String x:Key="DefaultVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Привязка через ViewModel</sys:String>
+    <sys:String x:Key="DefaultVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Те же данные хранятся во ViewModel. Для элементов используются стандартные режимы binding, а интерфейс только отображает состояние модели.</sys:String>
+    <sys:String x:Key="UserNameLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Имя пользователя</sys:String>
+    <sys:String x:Key="TaskProgressLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Готовность задачи</sys:String>
+    <sys:String x:Key="DefaultResultGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Результат привязки по умолчанию</sys:String>
+    <sys:String x:Key="InsertSampleButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Подставить пример</sys:String>
+    <sys:String x:Key="ProgressPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Прогресс: </sys:String>
+    <sys:String x:Key="SampleUserName" xmlns:sys="clr-namespace:System;assembly=mscorlib">Анна</sys:String>
+    <sys:String x:Key="TwoWayDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Двусторонняя привязка между элементами</sys:String>
+    <sys:String x:Key="TwoWayDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Оба текстовых поля синхронизируются через TwoWay: изменения в любом из них сразу обновляют второй элемент.</sys:String>
+    <sys:String x:Key="EditorOneLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Редактор 1</sys:String>
+    <sys:String x:Key="EditorTwoLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Редактор 2</sys:String>
+    <sys:String x:Key="ResultGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Результат</sys:String>
+    <sys:String x:Key="LinkedTextSample" xmlns:sys="clr-namespace:System;assembly=mscorlib">Связанный текст</sys:String>
+    <sys:String x:Key="TwoWayVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Двусторонняя привязка через ViewModel</sys:String>
+    <sys:String x:Key="TwoWayVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Несколько элементов редактируют одно и то же свойство ViewModel. Изменения мгновенно распространяются на все связанные контролы.</sys:String>
+    <sys:String x:Key="NoteTextLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Текст заметки</sys:String>
+    <sys:String x:Key="MirrorEditorLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Зеркальный редактор</sys:String>
+    <sys:String x:Key="AccentSizeLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Размер акцентного текста</sys:String>
+    <sys:String x:Key="ApplyPresetButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Применить готовый пример</sys:String>
+    <sys:String x:Key="OneTimeDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime для элементов интерфейса</sys:String>
+    <sys:String x:Key="OneTimeDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Целевой элемент получает значение только один раз при загрузке. После этого изменения источника уже не отражаются в интерфейсе.</sys:String>
+    <sys:String x:Key="SourceLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Источник</sys:String>
+    <sys:String x:Key="OneTimeResultGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime-результат</sys:String>
+    <sys:String x:Key="OneTimeHint" xmlns:sys="clr-namespace:System;assembly=mscorlib">После запуска приложения измени текст в верхнем поле: нижний блок уже не обновится.</sys:String>
+    <sys:String x:Key="FirstSnapshot" xmlns:sys="clr-namespace:System;assembly=mscorlib">Первый снимок</sys:String>
+    <sys:String x:Key="OneTimeVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime через ViewModel</sys:String>
+    <sys:String x:Key="OneTimeVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Кнопка меняет свойства во ViewModel, но элементы с режимом OneTime не перечитывают источник. Ниже показаны и снимок, и живое состояние.</sys:String>
+    <sys:String x:Key="SnapshotGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneTime-снимок</sys:String>
+    <sys:String x:Key="CurrentStateGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Текущее состояние ViewModel</sys:String>
+    <sys:String x:Key="CreatedPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Создан: </sys:String>
+    <sys:String x:Key="UpdatedPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Последнее обновление: </sys:String>
+    <sys:String x:Key="RefreshSourceButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Обновить источник данных</sys:String>
+    <sys:String x:Key="OneWayDirectTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneWay между элементами интерфейса</sys:String>
+    <sys:String x:Key="OneWayDirectDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Слайдер является источником, а остальные элементы только читают его состояние. Это типичный сценарий односторонней привязки.</sys:String>
+    <sys:String x:Key="ProgressSourceLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Источник прогресса</sys:String>
+    <sys:String x:Key="ReceiversGroup" xmlns:sys="clr-namespace:System;assembly=mscorlib">Приемники данных</sys:String>
+    <sys:String x:Key="OneWayVmTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">OneWay через ViewModel</sys:String>
+    <sys:String x:Key="OneWayVmDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">ViewModel выступает единственным источником. Интерфейс только отображает изменения, а обновление данных происходит из команд и логики приложения.</sys:String>
+    <sys:String x:Key="AdvanceProgressButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Продвинуть выполнение</sys:String>
+    <sys:String x:Key="TriggersTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">Варианты триггеров в WPF</sys:String>
+    <sys:String x:Key="TriggersDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">На этой вкладке показаны PropertyTrigger, DataTrigger, MultiDataTrigger и EventTrigger. Переключай состояния и наблюдай, как меняется оформление элементов.</sys:String>
+    <sys:String x:Key="ToggleDataTriggerButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Переключить DataTrigger</sys:String>
+    <sys:String x:Key="ToggleBusyButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Переключить Busy</sys:String>
+    <sys:String x:Key="ToggleErrorsButton" xmlns:sys="clr-namespace:System;assembly=mscorlib">Переключить Errors</sys:String>
+    <sys:String x:Key="PropertyTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">PropertyTrigger</sys:String>
+    <sys:String x:Key="PropertyTriggerDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Наведи курсор на карточку: сработает Trigger по свойству IsMouseOver и изменит фон с рамкой.</sys:String>
+    <sys:String x:Key="DataTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">DataTrigger</sys:String>
+    <sys:String x:Key="DataTriggerDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Когда ViewModel переводит значение в True, карточка получает предупреждающее оформление.</sys:String>
+    <sys:String x:Key="IsHighlightedPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">Свойство IsHighlighted: </sys:String>
+    <sys:String x:Key="MultiDataTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">MultiDataTrigger</sys:String>
+    <sys:String x:Key="IsBusyPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">IsBusy: </sys:String>
+    <sys:String x:Key="HasErrorsPrefix" xmlns:sys="clr-namespace:System;assembly=mscorlib">HasErrors: </sys:String>
+    <sys:String x:Key="MultiDataDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Если активно только Busy, карточка становится синей. Если одновременно Busy и Errors, включается аварийное состояние.</sys:String>
+    <sys:String x:Key="EventTriggerTitle" xmlns:sys="clr-namespace:System;assembly=mscorlib">EventTrigger</sys:String>
+    <sys:String x:Key="EventTriggerDescription" xmlns:sys="clr-namespace:System;assembly=mscorlib">Кнопки сверху анимируются при наведении через EventTrigger и Storyboard.</sys:String>
+    <sys:String x:Key="UserLoginLabel" xmlns:sys="clr-namespace:System;assembly=mscorlib">Логин пользователя</sys:String>
+</ResourceDictionary>

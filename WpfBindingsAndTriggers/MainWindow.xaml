@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:views="clr-namespace:WpfBindingsAndTriggers.Views"
         mc:Ignorable="d"
-        Title="Bindings And Triggers Lab"
+        Title="{DynamicResource WindowTitle}"
         Height="760"
         Width="1240"
         MinHeight="700"
@@ -29,30 +29,44 @@
                 <TextBlock FontSize="28"
                            FontWeight="SemiBold"
                            Foreground="#16324F"
-                           Text="Лабораторная работа №1" />
+                           Text="{DynamicResource MainTitle}" />
                 <TextBlock Margin="0,6,0,0"
                            FontSize="15"
                            Foreground="#4B5D73"
-                           Text="Демонстрация режимов привязки и вариантов триггеров в WPF по паттерну MVVM с использованием CommunityToolkit.MVVM." />
+                           Text="{DynamicResource MainSubtitle}" />
+                <WrapPanel Margin="0,14,0,0" VerticalAlignment="Center">
+                    <TextBlock Margin="0,6,10,0"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               Text="{DynamicResource LanguageLabel}" />
+                    <ComboBox Width="160"
+                              DisplayMemberPath="DisplayName"
+                              ItemsSource="{Binding Languages}"
+                              SelectedItem="{Binding SelectedLanguage}" />
+                    <Button Width="220"
+                            Margin="14,0,0,0"
+                            Command="{Binding ShowLocalizedMessageCommand}"
+                            Content="{DynamicResource ShowMessageButton}" />
+                </WrapPanel>
             </StackPanel>
         </Border>
 
         <TabControl Grid.Row="1"
                     Background="Transparent"
                     BorderThickness="0">
-            <TabItem Header="Привязка по умолчанию">
+            <TabItem Header="{DynamicResource TabDefaultBinding}">
                 <views:DefaultBindingView DataContext="{Binding DefaultBinding}" />
             </TabItem>
-            <TabItem Header="Двусторонняя привязка">
+            <TabItem Header="{DynamicResource TabTwoWayBinding}">
                 <views:TwoWayBindingView DataContext="{Binding TwoWayBinding}" />
             </TabItem>
-            <TabItem Header="Одноразовая привязка">
+            <TabItem Header="{DynamicResource TabOneTimeBinding}">
                 <views:OneTimeBindingView DataContext="{Binding OneTimeBinding}" />
             </TabItem>
-            <TabItem Header="Односторонняя привязка">
+            <TabItem Header="{DynamicResource TabOneWayBinding}">
                 <views:OneWayBindingView DataContext="{Binding OneWayBinding}" />
             </TabItem>
-            <TabItem Header="Триггеры">
+            <TabItem Header="{DynamicResource TabTriggers}">
                 <views:TriggersView DataContext="{Binding Triggers}" />
             </TabItem>
         </TabControl>

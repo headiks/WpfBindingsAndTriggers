@@ -15,13 +15,13 @@
 
             <Border Grid.Column="0" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Двусторонняя привязка между элементами" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Оба TextBox синхронизируются через TwoWay: изменения в любом из них сразу обновляют второй элемент." />
-                    <TextBlock FontWeight="SemiBold" Text="Редактор 1" />
-                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" Text="Связанный текст" />
-                    <TextBlock FontWeight="SemiBold" Text="Редактор 2" />
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{DynamicResource TwoWayDirectTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{DynamicResource TwoWayDirectDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{DynamicResource EditorOneLabel}" />
+                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" />
+                    <TextBlock FontWeight="SemiBold" Text="{DynamicResource EditorTwoLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding Text, ElementName=DirectEditorBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <GroupBox Header="Результат">
+                    <GroupBox Header="{DynamicResource ResultGroup}">
                         <TextBlock Text="{Binding Text, ElementName=DirectEditorBox}" />
                     </GroupBox>
                 </StackPanel>
@@ -29,16 +29,16 @@
 
             <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Двусторонняя привязка через ViewModel" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Несколько элементов редактируют одно и то же свойство ViewModel, построенной на ObservableObject и RelayCommand из CommunityToolkit." />
-                    <TextBlock FontWeight="SemiBold" Text="Текст заметки" />
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{DynamicResource TwoWayVmTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{DynamicResource TwoWayVmDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{DynamicResource NoteTextLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock FontWeight="SemiBold" Text="Зеркальный редактор" />
+                    <TextBlock FontWeight="SemiBold" Text="{DynamicResource MirrorEditorLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock FontWeight="SemiBold" Text="Размер акцентного текста" />
+                    <TextBlock FontWeight="SemiBold" Text="{DynamicResource AccentSizeLabel}" />
                     <Slider Margin="0,6,0,10" Minimum="14" Maximum="36" Value="{Binding AccentSize, Mode=TwoWay}" />
                     <TextBlock FontSize="{Binding AccentSize}" FontWeight="SemiBold" Foreground="#2A7DE1" Text="{Binding NoteText}" />
-                    <Button Width="210" HorizontalAlignment="Left" Command="{Binding ApplyPresetCommand}" Content="Применить готовый пример" />
+                    <Button Width="210" HorizontalAlignment="Left" Command="{Binding ApplyPresetCommand}" Content="{DynamicResource ApplyPresetButton}" />
                 </StackPanel>
             </Border>
         </Grid>

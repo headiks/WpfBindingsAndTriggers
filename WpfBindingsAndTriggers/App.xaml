@@ -3,38 +3,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <Style TargetType="Window">
-            <Setter Property="FontFamily" Value="Segoe UI" />
-        </Style>
-        <Style TargetType="TabItem">
-            <Setter Property="Padding" Value="18,8" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-        </Style>
-        <Style TargetType="GroupBox">
-            <Setter Property="Margin" Value="0,0,14,14" />
-            <Setter Property="Padding" Value="14" />
-            <Setter Property="BorderBrush" Value="#D9E2EF" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Background" Value="White" />
-        </Style>
-        <Style TargetType="TextBlock">
-            <Setter Property="TextWrapping" Value="Wrap" />
-        </Style>
-        <Style TargetType="Button">
-            <Setter Property="Padding" Value="14,8" />
-            <Setter Property="Margin" Value="0,8,0,0" />
-            <Setter Property="Background" Value="#2A7DE1" />
-            <Setter Property="Foreground" Value="White" />
-            <Setter Property="BorderBrush" Value="#2A7DE1" />
-        </Style>
-        <Style x:Key="SectionCardStyle" TargetType="Border">
-            <Setter Property="Background" Value="White" />
-            <Setter Property="CornerRadius" Value="14" />
-            <Setter Property="Padding" Value="18" />
-            <Setter Property="BorderBrush" Value="#D9E2EF" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Margin" Value="0,0,14,14" />
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/WpfBindingsAndTriggers;component/Resources/Localization/Strings.ru.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="Window">
+                <Setter Property="FontFamily" Value="Segoe UI" />
+            </Style>
+            <Style TargetType="TabItem">
+                <Setter Property="Padding" Value="18,8" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style TargetType="GroupBox">
+                <Setter Property="Margin" Value="0,0,14,14" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="BorderBrush" Value="#D9E2EF" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Background" Value="White" />
+            </Style>
+            <Style TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="Padding" Value="14,8" />
+                <Setter Property="Margin" Value="0,8,0,0" />
+                <Setter Property="Background" Value="#2A7DE1" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="BorderBrush" Value="#2A7DE1" />
+            </Style>
+            <Style x:Key="SectionCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="White" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="Padding" Value="18" />
+                <Setter Property="BorderBrush" Value="#D9E2EF" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="0,0,14,14" />
+            </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
