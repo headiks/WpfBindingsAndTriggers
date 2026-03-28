@@ -1,0 +1,148 @@
+<UserControl x:Class="WpfBindingsAndTriggers.Views.TriggersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="620"
+             d:DesignWidth="1000">
+    <UserControl.Resources>
+        <Style x:Key="HoverCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#EFF5FC" />
+            <Setter Property="BorderBrush" Value="#B8CBE3" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#DCEBFF" />
+                    <Setter Property="BorderBrush" Value="#2A7DE1" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="StatusBadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="#EEF3F8" />
+            <Setter Property="BorderBrush" Value="#D9E2EF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsHighlighted}" Value="True">
+                    <Setter Property="Background" Value="#FFF1C2" />
+                    <Setter Property="BorderBrush" Value="#E0B400" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SummaryCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#EAF4EA" />
+            <Setter Property="BorderBrush" Value="#A8D3A8" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsBusy}" Value="True" />
+                        <Condition Binding="{Binding HasErrors}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#FFE0E0" />
+                    <Setter Property="BorderBrush" Value="#D9534F" />
+                </MultiDataTrigger>
+                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                    <Setter Property="Background" Value="#E5F0FF" />
+                    <Setter Property="BorderBrush" Value="#82ACED" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AnimatedButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1" />
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1.06" Duration="0:0:0.15" />
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1.06" Duration="0:0:0.15" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.15" />
+                            <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.15" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,6,0,0">
+            <Border Style="{StaticResource SectionCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="22" FontWeight="SemiBold" Foreground="#16324F" Text="Варианты триггеров в WPF" />
+                    <TextBlock Margin="0,8,0,0" Foreground="#4B5D73" Text="На этой вкладке показаны PropertyTrigger, DataTrigger, MultiDataTrigger и EventTrigger. Состояния управляются командами из CommunityToolkit.MVVM." />
+                </StackPanel>
+            </Border>
+
+            <WrapPanel Margin="0,0,0,14">
+                <Button Width="190" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleHighlightCommand}" Content="Переключить DataTrigger" />
+                <Button Width="180" Margin="12,8,0,0" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleBusyCommand}" Content="Переключить Busy" />
+                <Button Width="190" Margin="12,8,0,0" Style="{StaticResource AnimatedButtonStyle}" Command="{Binding ToggleErrorsCommand}" Content="Переключить Errors" />
+            </WrapPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource HoverCardStyle}">
+                    <StackPanel>
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="PropertyTrigger" />
+                        <TextBlock Margin="0,8,0,0" Text="Наведи курсор на карточку: сработает Trigger по свойству IsMouseOver и изменит фон с рамкой." />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource StatusBadgeStyle}">
+                    <StackPanel>
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="DataTrigger" />
+                        <TextBlock Margin="0,8,0,0" Text="{Binding IsHighlighted, StringFormat='{}Свойство IsHighlighted = {0}'}" />
+                        <TextBlock Margin="0,8,0,0" Text="Когда ViewModel переводит значение в True, карточка получает предупреждающее оформление." />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource SummaryCardStyle}">
+                    <StackPanel>
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="MultiDataTrigger" />
+                        <TextBlock Margin="0,8,0,0" Text="{Binding IsBusy, StringFormat='{}IsBusy = {0}'}" />
+                        <TextBlock Text="{Binding HasErrors, StringFormat='{}HasErrors = {0}'}" />
+                        <TextBlock Margin="0,8,0,0" Text="Если активно только Busy, карточка становится синей. Если одновременно Busy и Errors, включается аварийное состояние." />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource SectionCardStyle}">
+                    <StackPanel>
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Text="EventTrigger" />
+                        <TextBlock Margin="0,8,0,10" Text="Кнопки сверху анимируются при наведении через EventTrigger и Storyboard." />
+                        <TextBlock Text="Логин пользователя" />
+                        <TextBox Margin="0,6,0,0" Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

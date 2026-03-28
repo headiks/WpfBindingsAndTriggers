@@ -1,0 +1,46 @@
+<UserControl x:Class="WpfBindingsAndTriggers.Views.TwoWayBindingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600"
+             d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="0,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource SectionCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Двусторонняя привязка между элементами" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Оба TextBox синхронизируются через TwoWay: изменения в любом из них сразу обновляют второй элемент." />
+                    <TextBlock FontWeight="SemiBold" Text="Редактор 1" />
+                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" Text="Связанный текст" />
+                    <TextBlock FontWeight="SemiBold" Text="Редактор 2" />
+                    <TextBox Margin="0,6,0,14" Text="{Binding Text, ElementName=DirectEditorBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <GroupBox Header="Результат">
+                        <TextBlock Text="{Binding Text, ElementName=DirectEditorBox}" />
+                    </GroupBox>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Двусторонняя привязка через ViewModel" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Несколько элементов редактируют одно и то же свойство ViewModel, построенной на ObservableObject и RelayCommand из CommunityToolkit." />
+                    <TextBlock FontWeight="SemiBold" Text="Текст заметки" />
+                    <TextBox Margin="0,6,0,14" Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock FontWeight="SemiBold" Text="Зеркальный редактор" />
+                    <TextBox Margin="0,6,0,14" Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock FontWeight="SemiBold" Text="Размер акцентного текста" />
+                    <Slider Margin="0,6,0,10" Minimum="14" Maximum="36" Value="{Binding AccentSize, Mode=TwoWay}" />
+                    <TextBlock FontSize="{Binding AccentSize}" FontWeight="SemiBold" Foreground="#2A7DE1" Text="{Binding NoteText}" />
+                    <Button Width="210" HorizontalAlignment="Left" Command="{Binding ApplyPresetCommand}" Content="Применить готовый пример" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,50 @@
+<UserControl x:Class="WpfBindingsAndTriggers.Views.OneTimeBindingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600"
+             d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="0,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource SectionCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="OneTime для элементов интерфейса" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Целевой элемент получает значение только один раз при загрузке. После этого меняйте источник сколько угодно, снимок останется прежним." />
+                    <TextBlock FontWeight="SemiBold" Text="Источник" />
+                    <TextBox x:Name="DirectSnapshotSource" Margin="0,6,0,14" Text="Первый снимок" />
+                    <GroupBox Header="OneTime-результат">
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding Text, ElementName=DirectSnapshotSource, Mode=OneTime}" />
+                    </GroupBox>
+                    <TextBlock Margin="0,14,0,0" Foreground="#4B5D73" Text="После запуска приложения измени текст в верхнем поле: этот блок уже не обновится." />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
+                <StackPanel>
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="OneTime через ViewModel" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Команда toolkit меняет свойства во ViewModel, но элементы с OneTime не перечитывают источник. Ниже показаны и снимок, и живое состояние." />
+                    <GroupBox Header="OneTime-снимок">
+                        <StackPanel>
+                            <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding SnapshotText, Mode=OneTime}" />
+                            <TextBlock Margin="0,6,0,0" Text="{Binding GeneratedAt, Mode=OneTime, StringFormat='{}Создан: {0:HH:mm:ss}'}" />
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="Текущее состояние ViewModel">
+                        <StackPanel>
+                            <TextBlock FontSize="16" Text="{Binding SnapshotText}" />
+                            <TextBlock Margin="0,6,0,0" Text="{Binding GeneratedAt, StringFormat='{}Последнее обновление: {0:HH:mm:ss}'}" />
+                        </StackPanel>
+                    </GroupBox>
+                    <Button Width="220" HorizontalAlignment="Left" Command="{Binding RefreshSnapshotCommand}" Content="Обновить источник данных" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
