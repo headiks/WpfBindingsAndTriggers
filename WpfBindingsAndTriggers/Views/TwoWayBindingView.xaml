@@ -18,7 +18,7 @@
                     <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{Binding Source={StaticResource Loc}, Path=[TwoWayDirectTitle]}" />
                     <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{Binding Source={StaticResource Loc}, Path=[TwoWayDirectDescription]}" />
                     <TextBlock FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[EditorOneLabel]}" />
-                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" Text="{Binding Source={StaticResource Loc}, Path=[LinkedTextSample]}" />
+                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" Text="{Binding Source={StaticResource Loc}, Path=[LinkedTextSample], Mode=OneWay}" />
                     <TextBlock FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[EditorTwoLabel]}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding Text, ElementName=DirectEditorBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     <GroupBox Header="{Binding Source={StaticResource Loc}, Path=[ResultGroup]}">
