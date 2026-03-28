@@ -26,7 +26,7 @@
                             <TextBlock FontSize="16" Text="{Binding Text, ElementName=DirectNameBox}" />
                             <ProgressBar Height="20" Margin="0,10,0,10" Value="{Binding Value, ElementName=DirectCompletionSlider}" Maximum="100" />
                             <TextBlock>
-                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix]}" />
+                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix], Mode=OneWay}" />
                                 <Run Text="{Binding Value, ElementName=DirectCompletionSlider, StringFormat={}{0:F0}%}" />
                             </TextBlock>
                         </StackPanel>
@@ -47,7 +47,7 @@
                             <TextBlock FontSize="16" Text="{Binding UserName}" />
                             <ProgressBar Height="20" Margin="0,10,0,10" Value="{Binding Completion}" Maximum="100" />
                             <TextBlock>
-                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix]}" />
+                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix], Mode=OneWay}" />
                                 <Run Text="{Binding Completion, StringFormat={}{0:F0}%}" />
                             </TextBlock>
                         </StackPanel>

@@ -23,7 +23,7 @@
                         <StackPanel>
                             <ProgressBar Height="20" Maximum="100" Value="{Binding Value, ElementName=DirectProgressSlider, Mode=OneWay}" />
                             <TextBlock Margin="0,10,0,0">
-                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix]}" />
+                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix], Mode=OneWay}" />
                                 <Run Text="{Binding Value, ElementName=DirectProgressSlider, Mode=OneWay, StringFormat={}{0:F0}%}" />
                             </TextBlock>
                         </StackPanel>
@@ -39,7 +39,7 @@
                         <StackPanel>
                             <ProgressBar Height="20" Maximum="100" Value="{Binding DownloadProgress, Mode=OneWay}" />
                             <TextBlock Margin="0,10,0,0">
-                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix]}" />
+                                <Run Text="{Binding Source={StaticResource Loc}, Path=[ProgressPrefix], Mode=OneWay}" />
                                 <Run Text="{Binding DownloadProgress, StringFormat={}{0:F0}%}" />
                             </TextBlock>
                             <TextBlock Margin="0,6,0,0" Text="{Binding StatusMessage}" />

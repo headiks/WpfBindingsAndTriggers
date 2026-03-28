@@ -121,7 +121,7 @@
                     <StackPanel>
                         <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[DataTriggerTitle]}" />
                         <TextBlock Margin="0,8,0,0">
-                            <Run Text="{Binding Source={StaticResource Loc}, Path=[IsHighlightedPrefix]}" />
+                            <Run Text="{Binding Source={StaticResource Loc}, Path=[IsHighlightedPrefix], Mode=OneWay}" />
                             <Run Text="{Binding IsHighlighted, StringFormat={}{0}}" />
                         </TextBlock>
                         <TextBlock Margin="0,8,0,0" Text="{Binding Source={StaticResource Loc}, Path=[DataTriggerDescription]}" />
@@ -132,11 +132,11 @@
                     <StackPanel>
                         <TextBlock FontSize="18" FontWeight="SemiBold" Text="{Binding Source={StaticResource Loc}, Path=[MultiDataTriggerTitle]}" />
                         <TextBlock Margin="0,8,0,0">
-                            <Run Text="{Binding Source={StaticResource Loc}, Path=[IsBusyPrefix]}" />
+                            <Run Text="{Binding Source={StaticResource Loc}, Path=[IsBusyPrefix], Mode=OneWay}" />
                             <Run Text="{Binding IsBusy, StringFormat={}{0}}" />
                         </TextBlock>
                         <TextBlock>
-                            <Run Text="{Binding Source={StaticResource Loc}, Path=[HasErrorsPrefix]}" />
+                            <Run Text="{Binding Source={StaticResource Loc}, Path=[HasErrorsPrefix], Mode=OneWay}" />
                             <Run Text="{Binding HasErrors, StringFormat={}{0}}" />
                         </TextBlock>
                         <TextBlock Margin="0,8,0,0" Text="{Binding Source={StaticResource Loc}, Path=[MultiDataDescription]}" />

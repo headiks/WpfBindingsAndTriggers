@@ -34,7 +34,7 @@
                         <StackPanel>
                             <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding SnapshotText, Mode=OneTime}" />
                             <TextBlock Margin="0,6,0,0">
-                                <Run Text="{Binding Source={StaticResource Loc}, Path=[CreatedPrefix]}" />
+                                <Run Text="{Binding Source={StaticResource Loc}, Path=[CreatedPrefix], Mode=OneWay}" />
                                 <Run Text="{Binding GeneratedAt, Mode=OneTime, StringFormat={}{0:HH:mm:ss}}" />
                             </TextBlock>
                         </StackPanel>
@@ -43,7 +43,7 @@
                         <StackPanel>
                             <TextBlock FontSize="16" Text="{Binding SnapshotText}" />
                             <TextBlock Margin="0,6,0,0">
-                                <Run Text="{Binding Source={StaticResource Loc}, Path=[UpdatedPrefix]}" />
+                                <Run Text="{Binding Source={StaticResource Loc}, Path=[UpdatedPrefix], Mode=OneWay}" />
                                 <Run Text="{Binding GeneratedAt, StringFormat={}{0:HH:mm:ss}}" />
                             </TextBlock>
                         </StackPanel>
