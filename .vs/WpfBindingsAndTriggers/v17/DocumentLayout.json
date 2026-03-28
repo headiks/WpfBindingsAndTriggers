@@ -7,7 +7,7 @@
       "RelativeMoniker": "D:0:0:{8FCFFCFF-C5BA-4FD1-8A72-0A9A5C551CE1}|WpfBindingsAndTriggers\\WpfBindingsAndTriggers.csproj|solutionrelative:wpfbindingsandtriggers\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8FCFFCFF-C5BA-4FD1-8A72-0A9A5C551CE1}|WpfBindingsAndTriggers\\WpfBindingsAndTriggers.csproj|c:\\users\\la692\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\wpfbindingsandtriggers\\wpfbindingsandtriggers\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{8FCFFCFF-C5BA-4FD1-8A72-0A9A5C551CE1}|WpfBindingsAndTriggers\\WpfBindingsAndTriggers.csproj|C:\\Users\\la692\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\WpfBindingsAndTriggers\\wpfbindingsandtriggers\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8FCFFCFF-C5BA-4FD1-8A72-0A9A5C551CE1}|WpfBindingsAndTriggers\\WpfBindingsAndTriggers.csproj|solutionrelative:wpfbindingsandtriggers\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -42,8 +42,7 @@
               "RelativeToolTip": "WpfBindingsAndTriggers\\MainWindow.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-28T15:21:43.034Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-28T15:21:43.034Z"
             }
           ]
         }

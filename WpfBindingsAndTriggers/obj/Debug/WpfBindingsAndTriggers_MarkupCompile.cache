@@ -1,0 +1,20 @@
+﻿WpfBindingsAndTriggers
+
+
+winexe
+C#
+.cs
+C:\Users\la692\OneDrive\Рабочий стол\WpfBindingsAndTriggers\WpfBindingsAndTriggers\obj\Debug\
+WpfBindingsAndTriggers
+none
+false
+DEBUG;TRACE
+C:\Users\la692\OneDrive\Рабочий стол\WpfBindingsAndTriggers\WpfBindingsAndTriggers\App.xaml
+6-1054903273
+
+18-2082437039
+13-38814620
+MainWindow.xaml;Views\DefaultBindingView.xaml;Views\OneTimeBindingView.xaml;Views\OneWayBindingView.xaml;Views\TriggersView.xaml;Views\TwoWayBindingView.xaml;
+
+False
+

@@ -1,12 +1,60 @@
-﻿<Window x:Class="WpfBindingsAndTriggers.MainWindow"
+<Window x:Class="WpfBindingsAndTriggers.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfBindingsAndTriggers"
+        xmlns:views="clr-namespace:WpfBindingsAndTriggers.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="Bindings And Triggers Lab"
+        Height="760"
+        Width="1240"
+        MinHeight="700"
+        MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7FB">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Margin="0,0,0,16"
+                Padding="18"
+                Background="White"
+                BorderBrush="#D9E2EF"
+                BorderThickness="1"
+                CornerRadius="16">
+            <StackPanel>
+                <TextBlock FontSize="28"
+                           FontWeight="SemiBold"
+                           Foreground="#16324F"
+                           Text="Лабораторная работа №1" />
+                <TextBlock Margin="0,6,0,0"
+                           FontSize="15"
+                           Foreground="#4B5D73"
+                           Text="Демонстрация режимов привязки и вариантов триггеров в WPF по паттерну MVVM без вспомогательных библиотек." />
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1"
+                    Background="Transparent"
+                    BorderThickness="0">
+            <TabItem Header="Привязка по умолчанию">
+                <views:DefaultBindingView DataContext="{Binding DefaultBinding}" />
+            </TabItem>
+            <TabItem Header="Двусторонняя привязка">
+                <views:TwoWayBindingView DataContext="{Binding TwoWayBinding}" />
+            </TabItem>
+            <TabItem Header="Одноразовая привязка">
+                <views:OneTimeBindingView DataContext="{Binding OneTimeBinding}" />
+            </TabItem>
+            <TabItem Header="Односторонняя привязка">
+                <views:OneWayBindingView DataContext="{Binding OneWayBinding}" />
+            </TabItem>
+            <TabItem Header="Триггеры">
+                <views:TriggersView DataContext="{Binding Triggers}" />
+            </TabItem>
+        </TabControl>
     </Grid>
 </Window>
