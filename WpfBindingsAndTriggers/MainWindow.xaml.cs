@@ -1,4 +1,5 @@
 using System.Windows;
+using WpfBindingsAndTriggers.Localization;
 using WpfBindingsAndTriggers.ViewModels;
 
 namespace WpfBindingsAndTriggers
@@ -7,6 +8,7 @@ namespace WpfBindingsAndTriggers
     {
         public MainWindow()
         {
+            ExternalLibraryLocalizationManager.Instance.Initialize();
             InitializeComponent();
             DataContext = new MainViewModel();
         }

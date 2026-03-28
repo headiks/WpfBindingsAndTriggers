@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
              mc:Ignorable="d"
              d:DesignHeight="600"
              d:DesignWidth="1000">
@@ -15,34 +16,40 @@
 
             <Border Grid.Column="0" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="OneTime для элементов интерфейса" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Целевой элемент получает значение только один раз при загрузке. После этого меняйте источник сколько угодно, снимок останется прежним." />
-                    <TextBlock FontWeight="SemiBold" Text="Источник" />
-                    <TextBox x:Name="DirectSnapshotSource" Margin="0,6,0,14" Text="Первый снимок" />
-                    <GroupBox Header="OneTime-результат">
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{lex:Loc OneTimeDirectTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{lex:Loc OneTimeDirectDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc SourceLabel}" />
+                    <TextBox x:Name="DirectSnapshotSource" Margin="0,6,0,14" />
+                    <GroupBox Header="{lex:Loc OneTimeResultGroup}">
                         <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding Text, ElementName=DirectSnapshotSource, Mode=OneTime}" />
                     </GroupBox>
-                    <TextBlock Margin="0,14,0,0" Foreground="#4B5D73" Text="После запуска приложения измени текст в верхнем поле: этот блок уже не обновится." />
+                    <TextBlock Margin="0,14,0,0" Foreground="#4B5D73" Text="{lex:Loc OneTimeHint}" />
                 </StackPanel>
             </Border>
 
             <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="OneTime через ViewModel" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Команда toolkit меняет свойства во ViewModel, но элементы с OneTime не перечитывают источник. Ниже показаны и снимок, и живое состояние." />
-                    <GroupBox Header="OneTime-снимок">
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{lex:Loc OneTimeVmTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{lex:Loc OneTimeVmDescription}" />
+                    <GroupBox Header="{lex:Loc SnapshotGroup}">
                         <StackPanel>
                             <TextBlock FontSize="16" FontWeight="SemiBold" Text="{Binding SnapshotText, Mode=OneTime}" />
-                            <TextBlock Margin="0,6,0,0" Text="{Binding GeneratedAt, Mode=OneTime, StringFormat='{}Создан: {0:HH:mm:ss}'}" />
+                            <TextBlock Margin="0,6,0,0">
+                                <Run Text="{lex:Loc CreatedPrefix}" />
+                                <Run Text="{Binding GeneratedAt, Mode=OneTime, StringFormat={}{0:HH:mm:ss}}" />
+                            </TextBlock>
                         </StackPanel>
                     </GroupBox>
-                    <GroupBox Header="Текущее состояние ViewModel">
+                    <GroupBox Header="{lex:Loc CurrentStateGroup}">
                         <StackPanel>
                             <TextBlock FontSize="16" Text="{Binding SnapshotText}" />
-                            <TextBlock Margin="0,6,0,0" Text="{Binding GeneratedAt, StringFormat='{}Последнее обновление: {0:HH:mm:ss}'}" />
+                            <TextBlock Margin="0,6,0,0">
+                                <Run Text="{lex:Loc UpdatedPrefix}" />
+                                <Run Text="{Binding GeneratedAt, StringFormat={}{0:HH:mm:ss}}" />
+                            </TextBlock>
                         </StackPanel>
                     </GroupBox>
-                    <Button Width="220" HorizontalAlignment="Left" Command="{Binding RefreshSnapshotCommand}" Content="Обновить источник данных" />
+                    <Button Width="220" HorizontalAlignment="Left" Command="{Binding RefreshSnapshotCommand}" Content="{lex:Loc RefreshSourceButton}" />
                 </StackPanel>
             </Border>
         </Grid>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
              mc:Ignorable="d"
              d:DesignHeight="600"
              d:DesignWidth="1000">
@@ -15,13 +16,13 @@
 
             <Border Grid.Column="0" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Двусторонняя привязка между элементами" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Оба TextBox синхронизируются через TwoWay: изменения в любом из них сразу обновляют второй элемент." />
-                    <TextBlock FontWeight="SemiBold" Text="Редактор 1" />
-                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" Text="Связанный текст" />
-                    <TextBlock FontWeight="SemiBold" Text="Редактор 2" />
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{lex:Loc TwoWayDirectTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{lex:Loc TwoWayDirectDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc EditorOneLabel}" />
+                    <TextBox x:Name="DirectEditorBox" Margin="0,6,0,14" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc EditorTwoLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding Text, ElementName=DirectEditorBox, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <GroupBox Header="Результат">
+                    <GroupBox Header="{lex:Loc ResultGroup}">
                         <TextBlock Text="{Binding Text, ElementName=DirectEditorBox}" />
                     </GroupBox>
                 </StackPanel>
@@ -29,16 +30,16 @@
 
             <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Двусторонняя привязка через ViewModel" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Несколько элементов редактируют одно и то же свойство ViewModel, построенной на ObservableObject и RelayCommand из CommunityToolkit." />
-                    <TextBlock FontWeight="SemiBold" Text="Текст заметки" />
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{lex:Loc TwoWayVmTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{lex:Loc TwoWayVmDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc NoteTextLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock FontWeight="SemiBold" Text="Зеркальный редактор" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc MirrorEditorLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding NoteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBlock FontWeight="SemiBold" Text="Размер акцентного текста" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc AccentSizeLabel}" />
                     <Slider Margin="0,6,0,10" Minimum="14" Maximum="36" Value="{Binding AccentSize, Mode=TwoWay}" />
                     <TextBlock FontSize="{Binding AccentSize}" FontWeight="SemiBold" Foreground="#2A7DE1" Text="{Binding NoteText}" />
-                    <Button Width="210" HorizontalAlignment="Left" Command="{Binding ApplyPresetCommand}" Content="Применить готовый пример" />
+                    <Button Width="210" HorizontalAlignment="Left" Command="{Binding ApplyPresetCommand}" Content="{lex:Loc ApplyPresetButton}" />
                 </StackPanel>
             </Border>
         </Grid>

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
              mc:Ignorable="d"
              d:DesignHeight="600"
              d:DesignWidth="1000">
@@ -15,17 +16,20 @@
 
             <Border Grid.Column="0" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Прямая привязка к элементам интерфейса" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Источник данных задается прямо в элементах окна, а остальные компоненты считывают его через ElementName без явного указания Mode." />
-                    <TextBlock FontWeight="SemiBold" Text="Имя пользователя" />
-                    <TextBox x:Name="DirectNameBox" Margin="0,6,0,14" Text="Анна" />
-                    <TextBlock FontWeight="SemiBold" Text="Готовность задачи" />
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{lex:Loc DefaultDirectTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{lex:Loc DefaultDirectDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc UserNameLabel}" />
+                    <TextBox x:Name="DirectNameBox" Margin="0,6,0,14" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc TaskProgressLabel}" />
                     <Slider x:Name="DirectCompletionSlider" Margin="0,6,0,14" Minimum="0" Maximum="100" Value="35" />
-                    <GroupBox Header="Результат привязки по умолчанию">
+                    <GroupBox Header="{lex:Loc DefaultResultGroup}">
                         <StackPanel>
                             <TextBlock FontSize="16" Text="{Binding Text, ElementName=DirectNameBox}" />
                             <ProgressBar Height="20" Margin="0,10,0,10" Value="{Binding Value, ElementName=DirectCompletionSlider}" Maximum="100" />
-                            <TextBlock Text="{Binding Value, ElementName=DirectCompletionSlider, StringFormat='{}Готовность: {0:F0}%'}" />
+                            <TextBlock>
+                                <Run Text="{lex:Loc ProgressPrefix}" />
+                                <Run Text="{Binding Value, ElementName=DirectCompletionSlider, StringFormat={}{0:F0}%}" />
+                            </TextBlock>
                         </StackPanel>
                     </GroupBox>
                 </StackPanel>
@@ -33,20 +37,23 @@
 
             <Border Grid.Column="1" Style="{StaticResource SectionCardStyle}">
                 <StackPanel>
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="Привязка через ViewModel" />
-                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="Те же данные хранятся во ViewModel CommunityToolkit.MVVM. Для TextBox и Slider режим берется по умолчанию из свойств целевых элементов." />
-                    <TextBlock FontWeight="SemiBold" Text="Имя пользователя" />
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="#16324F" Text="{lex:Loc DefaultVmTitle}" />
+                    <TextBlock Margin="0,8,0,16" Foreground="#4B5D73" Text="{lex:Loc DefaultVmDescription}" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc UserNameLabel}" />
                     <TextBox Margin="0,6,0,14" Text="{Binding UserName}" />
-                    <TextBlock FontWeight="SemiBold" Text="Готовность задачи" />
+                    <TextBlock FontWeight="SemiBold" Text="{lex:Loc TaskProgressLabel}" />
                     <Slider Margin="0,6,0,14" Minimum="0" Maximum="100" Value="{Binding Completion}" />
-                    <GroupBox Header="Результат привязки по умолчанию">
+                    <GroupBox Header="{lex:Loc DefaultResultGroup}">
                         <StackPanel>
                             <TextBlock FontSize="16" Text="{Binding UserName}" />
                             <ProgressBar Height="20" Margin="0,10,0,10" Value="{Binding Completion}" Maximum="100" />
-                            <TextBlock Text="{Binding Completion, StringFormat='{}Готовность: {0:F0}%'}" />
+                            <TextBlock>
+                                <Run Text="{lex:Loc ProgressPrefix}" />
+                                <Run Text="{Binding Completion, StringFormat={}{0:F0}%}" />
+                            </TextBlock>
                         </StackPanel>
                     </GroupBox>
-                    <Button Width="180" HorizontalAlignment="Left" Command="{Binding LoadSampleCommand}" Content="Подставить пример" />
+                    <Button Width="180" HorizontalAlignment="Left" Command="{Binding LoadSampleCommand}" Content="{lex:Loc InsertSampleButton}" />
                 </StackPanel>
             </Border>
         </Grid>
